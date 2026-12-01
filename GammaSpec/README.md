@@ -10,11 +10,14 @@ The gamma spectroscopy simulation, GammaSpec, tracks radioisotope decays of gene
   - [Interactive Mode](#interactive-mode)
   - [Batch Mode](#batch-mode)
   - [Available Commands](#available-commands)
-- [Test Run and Decay Modes](#test-run-and-decay-modes)
-  - [Cobalt-60 Test Run](#cobalt-60-test-run)
+- [Decay Modes and Chains](#decay-modes-and-chains)
   - [Analogue Decays](#analogue-decays)
   - [Variance Reduction Decays](#variance-reduction-vr-decays)
-- [Multi-Isotope Simulation](#multi-isotope-simulation)
+  - [Decay Chains](#decay-chains)
+- [Test Run and Single-Isotope Simulations](#test-run-and-single-isotope-simulations)
+  - [Cobalt-60 Test Run](#cobalt-60-test-run)
+  - [Custom Macros](#custom-macros)
+- [Multi-Isotope Simulations](#multi-isotope-simulations)
   - [Creating a Run Info File](#creating-a-run-info-file)
   - [Running the Simulation](#running-the-simulation)
 - [Analysis](#analysis)
@@ -129,25 +132,16 @@ The following are commands available to use in an interactive session or as part
 
 **Detector:**  
 `/gammaSpec/det/setDetectorDistance` : set the radial distance of the detector from the origin.  
-`/gammaSpec/det/setDetectorAngle` : set the angle of the detector about the y-axis.  
-`/gammaSpec/det/setSpanningStartAngle` : *(for cross-section visualization only)* set the initial spanning angle of the cylindrical detector assembly.  
-`/gammaSpec/det/setSpanningStartAngle` : *(for cross-section visualization only)* set the final spanning angle of the cylindrical detector assembly.
+`/gammaSpec/det/setDetectorAngle` : set the angle of the detector about the y-axis ($0^\circ=-z$-axis).  
 
 **Absorber:**  
 `/gammaSpec/abs/setAbsorberMaterial` : set the isotopic material of the absorber by specifying the atomic number, mass number, and density of the isotope.  
 `/gammaSpec/abs/setAbsorberThickness` : set the thickness of the absorber (does not change gold foils).  
 `/gammaSpec/abs/setAbsorberRadius` : set the radius of the absorber and gold foils.  
-`/gammaSpec/abs/setAbsorberSpanningStartAngle` : set the initial spanning angle of the absorber and gold foils.  
-`/gammaSpec/abs/setAbsorberSpanningEndAngle` : set the final spanning angle of the absorber and gold foils.
 
 
-## Test Run and Decay Modes
 
-Before making your own simulation macros, you should test that the simulation is working and understand the sampling methods of the simulated radioactive decays.
-
-### Cobalt-60 Test Run
-
-Either locally or via the MCC, run GammaSpec in batch mode with `Data_Test/run_test.mac`. The macro performs two separate runs, each generating 1,000,000 isotopes of Cobalt-60 at rest at the origin within the absorber volume. The first runs in analogue decay mode, saving data to the file `co60_an.root`, and the second in variance reduction decay mode, saving data to `co60_vr.root`.
+## Decay Modes and Chains
 
 ### Analogue Decays
 
@@ -163,9 +157,23 @@ The decay bias profile defines the time windows in which radioactive decays are 
 
 The source time profile describes the time history of the source during the simulation (i.e., when primaries are generated relative to $t=0$) and is convolved with the decay rate. For GammaSpec, the radioisotope population has already been determined and is present at $t=0$, so the source time profile may be omitted.
 
+### Decay Chains
 
 
-## Multi-Isotope Simulation
+
+## Test Run and Single-Isotope Simulations
+
+Before making your own simulation macros, you should test that the simulation is working and understand the sampling methods of the simulated radioactive decays.
+
+### Cobalt-60 Test Run
+
+Either locally or via the MCC, run GammaSpec in batch mode with `Data_Test/run_test.mac`. The macro performs two separate runs, each generating 1,000,000 isotopes of Cobalt-60 at rest at the origin within the absorber volume. The first runs in analogue decay mode, saving data to the file `co60_an.root`, and the second in variance reduction decay mode, saving data to `co60_vr.root`.
+
+### Custom Macros
+
+
+
+## Multi-Isotope Simulations
 
 *It is recommended that full simulation runs only be implemented on the MCC (assuming you have access) or some other high-performance cluster due to their computational intensity and large file outputs. As such, all implementation in this section is done with the MCC in mind.*
 
