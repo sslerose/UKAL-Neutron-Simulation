@@ -135,7 +135,7 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : fDetector(Det)
   //========================================================================//
 
   fDetectorAngleCmd = new G4UIcommand("/gammaSpec/det/setDetectorAngle", this);
-  fDetectorAngleCmd->SetGuidance("Set angle of detector around y-axis (neutron source)");
+  fDetectorAngleCmd->SetGuidance("Set angle of detector around y-axis (0 deg = -z axis)");
 
   // Detector ID
   detIDPrm = new G4UIparameter("detectorID", 'i', false);
@@ -226,26 +226,6 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : fDetector(Det)
   fAbsorberRadiusCmd->SetParameterName("radius", false);
   fAbsorberRadiusCmd->SetRange("radius > 0");
   fAbsorberRadiusCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-
-  //========================================================================//
-  // Initial spanning angle of absorber
-  //========================================================================//
-  fSpanningStartAngleCmd = new G4UIcmdWithADoubleAndUnit("/gammaSpec/abs/setAbsorberSpanningStartAngle", this);
-  fSpanningStartAngleCmd->SetGuidance("Set starting spanning angle of absorber");
-  fSpanningStartAngleCmd->SetParameterName("spanningStartAngle", false);
-  fSpanningStartAngleCmd->SetUnitCategory("Angle");
-  fSpanningStartAngleCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-
-  //========================================================================//
-  // Final spanning angle of absorber
-  //========================================================================//
-  fSpanningEndAngleCmd = new G4UIcmdWithADoubleAndUnit("/gammaSpec/abs/setAbsorberSpanningEndAngle", this);
-  fSpanningEndAngleCmd->SetGuidance("Set ending spanning angle of absorber");
-  fSpanningEndAngleCmd->SetParameterName("spanningEndAngle", false);
-  fSpanningEndAngleCmd->SetUnitCategory("Angle");
-  fSpanningEndAngleCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -253,10 +233,15 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : fDetector(Det)
 DetectorMessenger::~DetectorMessenger()
 {
   delete fGammaSpecDir;
-  delete fDetDir;
-  delete fDetectorDistanceCmd;
   delete fWorldMaterialCmd;
   delete fPrintCmd;
+  delete fDetDir;
+  delete fDetectorDistanceCmd;
+  delete fDetectorAngleCmd;
+  delete fAbsorDir;
+  delete fAbsorberMaterialCmd;
+  delete fAbsorberThicknessCmd;
+  delete fAbsorberRadiusCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -319,16 +304,6 @@ void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
   // Absorber radius
   if (command == fAbsorberRadiusCmd) {
     fDetector->SetAbsorberRadius(fAbsorberRadiusCmd->GetNewDoubleValue(newValue));
-  }
-
-  // Absorber initial spanning angle
-  if (command == fSpanningStartAngleCmd) {
-    fDetector->SetSpanningStartAngle(fSpanningStartAngleCmd->GetNewDoubleValue(newValue));
-  }
-
-  // Absorber final spanning angle
-  if (command == fSpanningEndAngleCmd) {
-    fDetector->SetSpanningEndAngle(fSpanningEndAngleCmd->GetNewDoubleValue(newValue));
   }
 }
 

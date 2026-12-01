@@ -79,8 +79,6 @@ class DetectorMessenger : public G4UImessenger
     G4UIcmdWithoutParameter*    fPrintCmd = nullptr;
     G4UIcommand*                fDetectorDistanceCmd = nullptr;
     G4UIcommand*                fDetectorAngleCmd = nullptr;
-    G4UIcmdWithADoubleAndUnit*  fSpanningStartAngleCmd = nullptr;
-    G4UIcmdWithADoubleAndUnit*  fSpanningEndAngleCmd = nullptr;
     G4UIcommand*                fAbsorberMaterialCmd = nullptr;
     G4UIcmdWithADoubleAndUnit*  fAbsorberThicknessCmd = nullptr;
     G4UIcmdWithADoubleAndUnit*  fAbsorberRadiusCmd = nullptr;

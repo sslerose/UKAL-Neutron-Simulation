@@ -76,11 +76,9 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     void PrintParameters();
 
     // Setters
+    void SetWorldMaterial(G4String);
     void SetDetectorDistance(G4int, G4double);
     void SetDetectorAngle(G4int, G4double);
-    void SetWorldMaterial(G4String);
-    void SetSpanningStartAngle(G4double);
-    void SetSpanningEndAngle(G4double);
     void SetAbsorberMaterial(G4String);
     void SetAbsorberThickness(G4double);
     void SetAbsorberRadius(G4double);
@@ -91,15 +89,13 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4LogicalVolume* GetAbsorberLV() const { return fAbsorberLV; }
     G4LogicalVolume* GetGoldLV() const { return fGoldLV; }
 
-    G4double GetDetectorAngle(G4int detectorID) const { return fHPGEAngle[detectorID]; }
+    G4Material* GetDetectorMaterial() const { return fHPGEMaterial; }
     G4double GetDetectorDistance(G4int detectorID) const { return fHPGEDistance[detectorID]; }
+    G4double GetDetectorAngle(G4int detectorID) const { return fHPGEAngle[detectorID]; }
 
-    G4double GetSpanningStartAngle() const { return fStartAngle; }
-    G4double GetSpanningEndAngle() const { return fEndAngle; }
+    G4Material* GetAbsorberMaterial() const { return fAbsorberMaterial; }
     G4double GetAbsorberThickness() const { return fAbsorberThickness; }
     G4double GetAbsorberRadius() const { return fAbsorberRadius; }
-    G4Material* GetDetectorMaterial() const { return fHPGEMaterial; }
-    G4Material* GetAbsorberMaterial() const { return fAbsorberMaterial; }
 
   private:
     //========================================================================//
@@ -114,7 +110,6 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 
     // Volumes
     G4LogicalVolume* fWorldLV = nullptr;
-
     G4VPhysicalVolume* fWorldPV = nullptr;
 
 
@@ -165,10 +160,6 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     // Absorber
     G4double fAbsorberThickness = 0.03 * mm;
     G4double fAbsorberRadius = 18.0 * mm / 2;
-
-    // Absorber assembly
-    G4double fStartAngle = 0.0 * deg; // Initial phi angle
-    G4double fEndAngle = 360.0 * deg; // Final phi angle
 
     // Materials
     G4Material* fGoldMaterial = nullptr;

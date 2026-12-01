@@ -177,8 +177,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
                                       0.0,
                                       fAbsorberRadius,
                                       absorberAssemblyThickness / 2,
-                                      fStartAngle,
-                                      fEndAngle);
+                                      0. * deg,
+                                      360. * deg);
 
   fAbsorberAssemblyLV = new G4LogicalVolume(fAbsorberAssemblyTube,
                                             fWorldMaterial,
@@ -199,8 +199,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
                           0.0,
                           fAbsorberRadius,
                           fGoldThickness / 2,
-                          fStartAngle,
-                          fEndAngle);
+                          0. * deg,
+                          360. * deg);
 
   fGoldLV = new G4LogicalVolume(fGoldTube,
                                 fGoldMaterial,
@@ -227,8 +227,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
                              0.0,
                              fAbsorberRadius,
                              fAbsorberThickness / 2,
-                             fStartAngle,
-                             fEndAngle);
+                             0. * deg,
+                             360. * deg);
 
   fAbsorberLV = new G4LogicalVolume(fAbsorberTube,
                                     fAbsorberMaterial,
@@ -860,64 +860,6 @@ void DetectorConstruction::SetAbsorberRadius(G4double radius)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 //------------------------------------------------------------------------//
-// Set absorber spanning angle (phi) start
-//------------------------------------------------------------------------//
-void DetectorConstruction::SetSpanningStartAngle(G4double startAngle)
-{
-  // Check that geometry has been constructed
-  if (!fAbsorberAssemblyPV) {
-    G4cerr << "Absorber not yet constructed." << G4endl;
-    return;
-  }
-
-  fStartAngle = startAngle;
-
-  // Update absorber and absorber assembly initial spanning angles
-  fAbsorberTube->SetStartPhiAngle(fStartAngle);
-  fGoldTube->SetStartPhiAngle(fStartAngle);
-
-  G4RunManager::GetRunManager()->GeometryHasBeenModified();
-
-  // Update visualization (if active)
-  G4VVisManager* visManager = G4VVisManager::GetConcreteInstance();
-  if (visManager) {
-    // Visualization is active - trigger an update
-    G4UImanager::GetUIpointer()->ApplyCommand("/vis/scene/notifyHandlers");
-  }
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-//------------------------------------------------------------------------//
-// Set absorber assembly spanning angle (phi) end
-//------------------------------------------------------------------------//
-void DetectorConstruction::SetSpanningEndAngle(G4double endAngle)
-{
-  // Check that geometry has been constructed
-  if (!fAbsorberAssemblyPV) {
-    G4cerr << "Absorber not yet constructed." << G4endl;
-    return;
-  }
-
-  fEndAngle = endAngle;
-
-  // Update absorber and absorber assembly final spanning angles
-  fAbsorberTube->SetDeltaPhiAngle(fEndAngle - fStartAngle);
-  fGoldTube->SetDeltaPhiAngle(fEndAngle - fStartAngle);
-
-  G4RunManager::GetRunManager()->GeometryHasBeenModified();
-
-  // Update visualization (if active)
-  G4VVisManager* visManager = G4VVisManager::GetConcreteInstance();
-  if (visManager) {
-    // Visualization is active - trigger an update
-    G4UImanager::GetUIpointer()->ApplyCommand("/vis/scene/notifyHandlers");
-  }
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-//------------------------------------------------------------------------//
 // Print detector construction parameters
 //------------------------------------------------------------------------//
 void DetectorConstruction::PrintParameters()
@@ -934,7 +876,6 @@ void DetectorConstruction::PrintParameters()
   G4cout << "  Parameters:" << G4endl;
   G4cout << "    Radius: " << G4BestUnit(fAbsorberRadius, "Length") << G4endl;
   G4cout << "    Thickness: " << G4BestUnit(fAbsorberThickness, "Length") << G4endl;
-  G4cout << "    Spanning angle: " << fStartAngle / degree << " to " << fEndAngle / degree << " degrees" << G4endl;
   G4cout << "  Material: " << fAbsorberMaterial->GetName() << G4endl;
   G4cout << "    Density: " << fAbsorberMaterial->GetDensity()/(g/cm3) << " g/cm3" << G4endl;
   G4cout << "  Gold foils: " << G4endl;
